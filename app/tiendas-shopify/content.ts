@@ -1,7 +1,6 @@
 // Contenido de la landing /tiendas-shopify. Estático a propósito: la página no
 // lee de la DB, así que se genera en build y se sirve desde la CDN.
 
-export const WA_LINK = "https://wa.link/phjdep"
 
 export const NAV_LINKS = [
   { id: "especialidad", label: "Especialidad" },

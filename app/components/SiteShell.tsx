@@ -17,7 +17,6 @@ import FAQ from '@/src/components/sections/FAQ'
 import ContactForm from '@/app/components/sections/ContactForm'
 import CTAFinal from '@/src/components/sections/CTAFinal'
 import Footer from '@/src/components/layout/Footer'
-import WhatsAppButton from '@/src/components/WhatsAppButton'
 
 type ContentMap = Record<string, Record<string, string>>
 
@@ -112,7 +111,6 @@ function PublicSite() {
       <MarqueeSection />
       <DynamicSections />
       <Footer />
-      <WhatsAppButton />
     </div>
   )
 }

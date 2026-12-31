@@ -164,7 +164,7 @@ const SECTIONS: SectionDef[] = [
     label: 'CTA Final',
     groups: [
       { label: 'Video de fondo', fields: [{ section: 'ctafinal', key: 'video_url', label: 'URL del video de fondo (MP4)', type: 'url' }] },
-      { label: 'Contenido', fields: [{ section: 'ctafinal', key: 'label', label: 'Etiqueta (pill superior)', type: 'input' }, { section: 'ctafinal', key: 'heading', label: 'Título (H2)', type: 'input' }, { section: 'ctafinal', key: 'desc', label: 'Párrafo', type: 'textarea' }, { section: 'ctafinal', key: 'cta1_label', label: 'Botón primario', type: 'input' }, { section: 'ctafinal', key: 'cta2_label', label: 'Botón secundario', type: 'input' }, { section: 'ctafinal', key: 'microcopy', label: 'Microcopy inferior', type: 'input' }] },
+      { label: 'Contenido', fields: [{ section: 'ctafinal', key: 'label', label: 'Etiqueta (pill superior)', type: 'input' }, { section: 'ctafinal', key: 'heading', label: 'Título (H2)', type: 'input' }, { section: 'ctafinal', key: 'desc', label: 'Párrafo', type: 'textarea' }, { section: 'ctafinal', key: 'cta1_label', label: 'Botón primario', type: 'input' }, { section: 'ctafinal', key: 'microcopy', label: 'Microcopy inferior', type: 'input' }] },
     ],
   },
   {
@@ -178,7 +178,7 @@ const SECTIONS: SectionDef[] = [
     id: 'global',
     label: 'Configuración Global',
     groups: [
-      { label: 'Contacto y redes sociales', fields: [{ section: 'ctafinal', key: 'email_contact', label: 'Email de contacto (mailto en CTA Final)', type: 'input' }, { section: 'ctafinal', key: 'whatsapp_number', label: 'Número de WhatsApp (solo dígitos)', type: 'input' }] },
+      { label: 'Contacto y redes sociales', fields: [{ section: 'ctafinal', key: 'email_contact', label: 'Email de contacto (mailto en CTA Final)', type: 'input' }] },
     ],
   },
 ]

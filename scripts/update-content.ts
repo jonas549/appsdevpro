@@ -7,13 +7,12 @@ const prisma = new PrismaClient({ adapter })
 
 // Only upserts changed values — does NOT delete existing content
 const updates = [
-  // Tarea 2: CTAs → WhatsApp
-  { section: "hero",      key: "cta_href",         value: "https://wa.link/phjdep" },
-  { section: "ctabanner", key: "cta1_href",         value: "https://wa.link/phjdep" },
-  { section: "ctabanner", key: "cta2_href",         value: "https://wa.link/phjdep" },
-  { section: "ctafinal",  key: "cta1_href",         value: "https://wa.link/phjdep" },
-  { section: "ctafinal",  key: "cta2_href",         value: "https://wa.link/phjdep" },
-  { section: "faq",       key: "contact_href",      value: "https://wa.link/phjdep" },
+  // Tarea 2: CTAs → formulario
+  { section: "hero",      key: "cta_href",         value: "#contacto" },
+  { section: "ctabanner", key: "cta1_href",         value: "#contacto" },
+  { section: "ctabanner", key: "cta2_href",         value: "#contacto" },
+  { section: "ctafinal",  key: "cta1_href",         value: "#contacto" },
+  { section: "faq",       key: "contact_href",      value: "#contacto" },
   // Tarea 3: Email
   { section: "footer",    key: "email",             value: "contacto@appsdeveloperspro.com" },
   { section: "ctafinal",  key: "email_contact",     value: "contacto@appsdeveloperspro.com" },

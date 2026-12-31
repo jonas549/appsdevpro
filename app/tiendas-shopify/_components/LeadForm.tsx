@@ -6,8 +6,6 @@ import { AnimatePresence, motion } from "framer-motion"
 import { trackEvent } from "@/app/lib/pixel"
 import { ADS_LEAD_SEND_TO, ADS_LEAD_VALUE, trackAdsConversion } from "@/app/lib/consent"
 import { PRODUCT_RANGES } from "@/lib/landing-leads"
-import { WhatsAppIcon } from "./icons"
-import { WA_LINK } from "../content"
 
 const COUNTRY_CODES = [
   ["+34", "🇪🇸 +34"], ["+52", "🇲🇽 +52"], ["+57", "🇨🇴 +57"], ["+54", "🇦🇷 +54"], ["+56", "🇨🇱 +56"],
@@ -107,7 +105,7 @@ export default function LeadForm({ heading }: { heading: string }) {
           >
             <div className="mb-3.5 flex items-center gap-2 text-xs text-[#7B8DB0]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#3BD18A] shadow-[0_0_0_4px_rgba(59,209,138,.15)]" />
-              Te respondemos por WhatsApp
+              Déjanos tus datos y te contactamos
             </div>
             <div className="mb-[22px] text-[clamp(22px,2vw,26px)] font-semibold leading-[1.1] tracking-[-0.035em]">{heading}</div>
 
@@ -118,7 +116,7 @@ export default function LeadForm({ heading }: { heading: string }) {
                 <select aria-label="Prefijo del país" value={f.phone_code} onChange={set("phone_code")} className={field({ bg: "bg-[#111722]", px: "px-2.5" })}>
                   {COUNTRY_CODES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
                 </select>
-                <input aria-label="WhatsApp" type="tel" inputMode="tel" autoComplete="tel-national" required value={f.phone} onChange={set("phone")} placeholder="WhatsApp" className={field({ border: errFor("phone") })} />
+                <input aria-label="Teléfono" type="tel" inputMode="tel" autoComplete="tel-national" required value={f.phone} onChange={set("phone")} placeholder="Teléfono" className={field({ border: errFor("phone") })} />
               </div>
               <input aria-label="Correo" type="email" inputMode="email" autoComplete="email" required value={f.email} onChange={set("email")} placeholder="Correo" className={field({ border: errFor("email") })} />
               <select aria-label="Cantidad aproximada de productos" value={f.products} onChange={set("products")} className={field({ bg: "bg-[#111722]", text: f.products ? "text-primary" : "text-[#7B8DB0]" })}>
@@ -187,18 +185,9 @@ export default function LeadForm({ heading }: { heading: string }) {
               Solicitud recibida · {firstName}
             </div>
             <div className="mb-3 text-[clamp(26px,2.6vw,32px)] font-semibold leading-[1.05] tracking-[-0.04em]">Ya estamos revisando tu proyecto.</div>
-            <p className="mb-6 text-[15px] leading-relaxed text-[#94A3B8]">
-              Te enviamos un correo de confirmación. Si quieres, escríbenos ahora por WhatsApp y empezamos la conversación en minutos.
+            <p className="m-0 text-[15px] leading-relaxed text-[#94A3B8]">
+              Te enviamos un correo de confirmación. Te contactaremos con los datos que nos dejaste.
             </p>
-            <a
-              href={WA_LINK}
-              target="_blank"
-              rel="noopener"
-              className="flex items-center justify-center gap-2.5 rounded-xl bg-[#25D366] px-5 py-[17px] text-base font-semibold tracking-[-0.02em] text-[#07090F] transition-transform duration-200 hover:-translate-y-0.5"
-            >
-              <WhatsAppIcon className="h-5 w-5 fill-current" />
-              Escríbenos por WhatsApp ahora
-            </a>
           </motion.div>
         )}
       </AnimatePresence>

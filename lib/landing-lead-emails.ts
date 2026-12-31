@@ -8,7 +8,6 @@ const FROM = "Apps Developers Pro <noreply@appsdeveloperspro.com>"
 const TEAM_INBOX = "contacto@appsdeveloperspro.com"
 // Copia visible del aviso de lead nuevo: el buzón de contacto no avisa en el móvil.
 const TEAM_CC = "jonasoko82@gmail.com"
-const WA_LINK = "https://wa.link/phjdep"
 const LANDING_URL = "https://appsdeveloperspro.com/tiendas-shopify"
 
 // Zona horaria en la que se muestra la hora del lead en el aviso interno.
@@ -85,7 +84,7 @@ export function buildLandingTeamEmail(lead: LandingLead, receivedAt: Date): stri
     </td></tr></table>
     ${row([
       `${label("Email")}<a href="mailto:${esc(lead.email)}" style="font-size:14px;font-weight:500;color:#7B8DB0;text-decoration:none">${esc(lead.email)}</a>`,
-      `${label("WhatsApp")}<p style="margin:0;font-size:14px;color:#EDF0FF">${esc(lead.phone_code)} ${esc(lead.phone)}</p>`,
+      `${label("Teléfono")}<p style="margin:0;font-size:14px;color:#EDF0FF">${esc(lead.phone_code)} ${esc(lead.phone)}</p>`,
     ])}
     ${row([
       `${label("Productos")}<p style="margin:0;font-size:14px;color:#EDF0FF">${esc(products)}</p>`,
@@ -115,7 +114,7 @@ export function buildLandingTeamEmail(lead: LandingLead, receivedAt: Date): stri
 }
 
 export function buildLandingAutoreplyEmail(lead: LandingLead): string {
-  const summary: string[] = [`${esc(lead.phone_code)} ${esc(lead.phone)} (WhatsApp)`]
+  const summary: string[] = [`${esc(lead.phone_code)} ${esc(lead.phone)}`]
   if (lead.products) summary.push(`${esc(PRODUCT_RANGES[lead.products])} productos`)
   if (lead.hasStore === "si") summary.push(lead.storeUrl ? `Tienda actual: ${esc(lead.storeUrl)}` : "Ya tienes tienda")
   if (lead.hasStore === "no") summary.push("Todavía no tienes tienda")
@@ -144,7 +143,7 @@ export function buildLandingAutoreplyEmail(lead: LandingLead): string {
 
     <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:28px;border-top:1px solid #1E293B;padding-top:24px">
       ${step("1", step1Title, step1Text)}
-      ${step("2", "Te escribimos por WhatsApp", "Al número que nos dejaste, para conversar y resolver dudas.")}
+      ${step("2", "Te contactamos", "Con los datos que nos dejaste, para conversar y resolver dudas.")}
       ${step("3", "Te proponemos alcance y plazo", "Con una fecha concreta de entrega, sin letra pequeña.")}
     </table>
 
@@ -154,10 +153,6 @@ export function buildLandingAutoreplyEmail(lead: LandingLead): string {
         <p style="margin:0;font-size:14px;line-height:1.8;color:#CBD5E1;word-break:break-word">${summary.join("<br>")}</p>
       </td></tr>
     </table>
-
-    <p style="margin:0 0 16px;font-size:15px;line-height:1.7;color:#94A3B8">¿Prefieres no esperar? Escríbenos ahora y empezamos la conversación.</p>
-    <a href="${WA_LINK}" style="display:inline-block;background:#25D366;color:#ffffff;font-size:14px;font-weight:700;padding:14px 24px;border-radius:10px;text-decoration:none">Escríbenos por WhatsApp</a>
-
     <p style="margin:28px 0 0;font-size:12px;line-height:1.6;color:#475569">Recibes este correo porque completaste el formulario en <a href="${LANDING_URL}" style="color:#7B8DB0">appsdeveloperspro.com/tiendas-shopify</a>. Si no fuiste tú, puedes ignorarlo. Si respondes a este correo, nos llega directamente.</p>`
 
   return shell("Solicitud recibida", body, "Apps Developers Pro")

@@ -30,7 +30,7 @@ export default function PrivacidadPage() {
               ← Volver al inicio
             </Link>
             <h1 className="text-white text-3xl md:text-[2.5rem] font-bold tracking-tight leading-[1.15]">{TITLE}</h1>
-            <p className="text-white/40 text-sm mt-3">Última actualización: 24 de septiembre de 2026</p>
+            <p className="text-white/40 text-sm mt-3">Última actualización: 31 de diciembre de 2026</p>
           </div>
         </div>
       </div>
@@ -78,10 +78,10 @@ export default function PrivacidadPage() {
             </ul>
 
             <h2 id="datos">2. Qué datos recogemos</h2>
-            <p><strong>Cuando nos envías el formulario:</strong> tu nombre, tu correo, tu número de WhatsApp con su prefijo, y lo que
+            <p><strong>Cuando nos envías el formulario:</strong> tu nombre, tu correo, tu número de teléfono con su prefijo, y lo que
               quieras contarnos de tu proyecto (cantidad aproximada de productos, si ya tienes tienda, su dirección web o tu idea).
               También guardamos la fecha y hora del envío.</p>
-            <p><strong>Cuando nos escribes por WhatsApp o por correo:</strong> los datos que tú mismo nos envías en esa conversación.</p>
+            <p><strong>Cuando nos escribes por correo:</strong> los datos que tú mismo nos envías en esa conversación.</p>
             <p><strong>Mientras navegas:</strong> solo si aceptas las cookies de analítica o de publicidad, datos de uso como las páginas
               que visitas, el dispositivo y el anuncio por el que llegaste. Lo detallamos en el <a href="#cookies">apartado de cookies</a>.</p>
 
@@ -98,7 +98,7 @@ export default function PrivacidadPage() {
                 </tbody>
               </table>
             </div>
-            <p>No te enviaremos publicidad por correo ni por WhatsApp sin pedirte permiso antes. No tomamos decisiones automatizadas
+            <p>No te enviaremos publicidad por correo ni por teléfono sin pedirte permiso antes. No tomamos decisiones automatizadas
               sobre ti ni elaboramos perfiles con efectos jurídicos. No vendemos tus datos.</p>
 
             <h2 id="conservacion">4. Cuánto tiempo los guardamos</h2>
@@ -116,7 +116,7 @@ export default function PrivacidadPage() {
               <li><strong>Neon Inc.</strong> (base de datos donde se guarda tu solicitud).</li>
               <li><strong>Resend</strong> (envío de los correos de confirmación y aviso).</li>
               <li><strong>Google LLC / Google Ireland</strong> (Google Analytics y Google Ads), solo si aceptas esas cookies.</li>
-              <li><strong>Meta Platforms Ireland</strong> (píxel de Meta), solo si aceptas las cookies de publicidad. WhatsApp, también de Meta, si decides escribirnos por ahí.</li>
+              <li><strong>Meta Platforms Ireland</strong> (píxel de Meta), solo si aceptas las cookies de publicidad.</li>
             </ul>
             <p>Algunos de estos proveedores están en Estados Unidos. Las transferencias se amparan en el Marco de Privacidad de Datos
               UE-EE. UU. cuando el proveedor está adherido o, si no lo está, en las cláusulas contractuales tipo aprobadas por la

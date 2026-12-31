@@ -78,7 +78,7 @@ export function parseLandingLead(body: Record<string, unknown>): ParseResult {
 
   if (name.length < 2) return { ok: false, error: "Escribe tu nombre", field: "name" }
   if (!PHONE_CODE_RE.test(phone_code)) return { ok: false, error: "Prefijo no válido", field: "phone_code" }
-  if (phoneDigits.length < 6 || phoneDigits.length > 15) return { ok: false, error: "Revisa tu número de WhatsApp", field: "phone" }
+  if (phoneDigits.length < 6 || phoneDigits.length > 15) return { ok: false, error: "Revisa tu número de teléfono", field: "phone" }
   if (!EMAIL_RE.test(email)) return { ok: false, error: "Revisa tu correo", field: "email" }
 
   const productsRaw = oneLine(body.products, 20)

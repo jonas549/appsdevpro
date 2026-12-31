@@ -12,11 +12,6 @@ export const ADS_ID = "AW-18468464760"
 export const ADS_LEAD_SEND_TO = "AW-18468464760/r1jSCMOb0YMdEPjQueZE"
 export const ADS_LEAD_VALUE = 50
 
-// PENDIENTE (Jonas): sustituir por el send_to de la conversión de WhatsApp
-// ("AW-18468464760/<etiqueta>"). Mientras contenga PENDIENTE no se envía nada.
-export const ADS_WHATSAPP_SEND_TO = "AW-18468464760/PENDIENTE_ETIQUETA_WHATSAPP"
-export const ADS_WHATSAPP_VALUE = 25
-
 export interface Consent {
   v: 1
   analytics: boolean // Google Analytics 4
@@ -67,7 +62,6 @@ export function openConsentSettings() {
  * publicidad; sin ese consentimiento la etiqueta ni siquiera está cargada.
  */
 export function trackAdsConversion(sendTo: string, value: number, transactionId?: string) {
-  if (sendTo.includes("PENDIENTE")) return
   if (!readConsent()?.ads) return
   window.gtag?.("event", "conversion", {
     send_to: sendTo,

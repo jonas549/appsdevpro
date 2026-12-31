@@ -2,8 +2,6 @@ import Link from "next/link"
 import styles from "../landing.module.css"
 import Accent from "./Accent"
 import CookieSettingsButton from "@/app/components/CookieSettingsButton"
-import { WhatsAppIcon } from "./icons"
-import WhatsAppLink from "./WhatsAppLink"
 
 export default function FinalCta({ form }: { form: React.ReactNode }) {
   return (
@@ -16,15 +14,9 @@ export default function FinalCta({ form }: { form: React.ReactNode }) {
           <h2 className="mb-6 text-balance text-4xl font-bold leading-tight tracking-tight text-primary md:text-5xl">
             Tu tienda puede estar <Accent>vendiendo</Accent> este mes.
           </h2>
-          <p className="mb-8 max-w-[42ch] text-base leading-[1.7] text-white/70 md:text-lg">
-            Déjanos tus datos y te escribimos con un plan concreto para tu marca. Si prefieres, hablemos directo.
+          <p className="max-w-[42ch] text-base leading-[1.7] text-white/70 md:text-lg">
+            Déjanos tus datos y te escribimos con un plan concreto para tu marca.
           </p>
-          <WhatsAppLink
-            className="inline-flex items-center gap-3 rounded-xl border border-white/[0.16] px-[22px] py-4 text-base font-semibold tracking-[-0.02em] text-primary transition-all duration-200 hover:-translate-y-0.5 hover:border-[#25D366] hover:bg-[#25D366]/[0.08]"
-          >
-            <WhatsAppIcon className="h-5 w-5 fill-[#25D366]" />
-            Hablar por WhatsApp
-          </WhatsAppLink>
         </div>
         <div data-reveal className="min-w-0 max-w-[460px] flex-[1_1_360px]">{form}</div>
       </div>

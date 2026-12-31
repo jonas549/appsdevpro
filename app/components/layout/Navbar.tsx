@@ -65,10 +65,8 @@ export default function Navbar() {
         </button>
 
         <a
-          href="https://wa.link/phjdep"
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => window.gtag?.('event', 'contact', { method: 'navbar_cta' })}
+          href="/#contacto"
+          onClick={e => handleAnchorClick(e, 'contacto')}
           className="hidden md:flex items-center gap-1.5 bg-accent hover:bg-accent-hover text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full transition-colors duration-200 flex-shrink-0"
         >
           Hablemos
@@ -79,10 +77,8 @@ export default function Navbar() {
       {!open && (
         <div className="md:hidden flex justify-center mt-2">
           <a
-            href="https://wa.link/phjdep"
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => window.gtag?.('event', 'contact', { method: 'navbar_cta' })}
+            href="/#contacto"
+            onClick={e => handleAnchorClick(e, 'contacto')}
             className="flex items-center gap-1.5 bg-accent hover:bg-accent-hover text-white text-xs font-semibold px-4 py-2 rounded-full transition-colors duration-200"
           >
             Hablemos
