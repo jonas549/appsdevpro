@@ -72,7 +72,7 @@ export function parseLandingLead(body: Record<string, unknown>): ParseResult {
 
   const name = oneLine(body.name, 100)
   const email = oneLine(body.email, 200).toLowerCase()
-  const phone_code = oneLine(body.phone_code, 6) || "+34"
+  const phone_code = oneLine(body.phone_code, 6) || "+56"
   const phoneRaw = oneLine(body.phone, 40)
   const phoneDigits = phoneRaw.replace(/\D/g, "")
 

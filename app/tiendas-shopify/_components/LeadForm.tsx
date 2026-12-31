@@ -7,12 +7,8 @@ import { trackEvent } from "@/app/lib/pixel"
 import { ADS_LEAD_SEND_TO, ADS_LEAD_VALUE, trackAdsConversion } from "@/app/lib/consent"
 import { PRODUCT_RANGES } from "@/lib/landing-leads"
 
-const COUNTRY_CODES = [
-  ["+34", "🇪🇸 +34"], ["+52", "🇲🇽 +52"], ["+57", "🇨🇴 +57"], ["+54", "🇦🇷 +54"], ["+56", "🇨🇱 +56"],
-  ["+51", "🇵🇪 +51"], ["+593", "🇪🇨 +593"], ["+58", "🇻🇪 +58"], ["+591", "🇧🇴 +591"], ["+595", "🇵🇾 +595"],
-  ["+598", "🇺🇾 +598"], ["+502", "🇬🇹 +502"], ["+503", "🇸🇻 +503"], ["+504", "🇭🇳 +504"], ["+505", "🇳🇮 +505"],
-  ["+506", "🇨🇷 +506"], ["+507", "🇵🇦 +507"], ["+1809", "🇩🇴 +1"], ["+1", "🇺🇸 +1"],
-]
+// Único prefijo admitido: Chile.
+const PHONE_CODE = "+56"
 
 // Las mismas opciones que valida el servidor: una sola fuente.
 const PRODUCT_OPTIONS = Object.entries(PRODUCT_RANGES)
@@ -30,7 +26,7 @@ const INVALID = "border-[#F87171]/70"
 
 export default function LeadForm({ heading }: { heading: string }) {
   const uid = useId()
-  const [f, setF] = useState({ name: "", phone_code: "+34", phone: "", email: "", products: "", hasStore: "", storeUrl: "", idea: "", website: "" })
+  const [f, setF] = useState({ name: "", phone_code: PHONE_CODE, phone: "", email: "", products: "", hasStore: "", storeUrl: "", idea: "", website: "" })
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle")
   const [error, setError] = useState<{ msg: string; field?: Field } | null>(null)
   // Alto del formulario mientras se cambia por la confirmación (ver onSent).
@@ -112,10 +108,8 @@ export default function LeadForm({ heading }: { heading: string }) {
             <div className="grid gap-3">
               <input aria-label="Nombre" autoComplete="name" required value={f.name} onChange={set("name")} placeholder="Nombre" className={field({ border: errFor("name") })} />
               {/* Prefijo estrecho + número ancho en la misma fila. Grid con columnas fijas: no depende de anchos en las clases. */}
-              <div className="grid grid-cols-[112px_minmax(0,1fr)] gap-2">
-                <select aria-label="Prefijo del país" value={f.phone_code} onChange={set("phone_code")} className={field({ bg: "bg-[#111722]", px: "px-2.5" })}>
-                  {COUNTRY_CODES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-                </select>
+              <div className="grid grid-cols-[92px_minmax(0,1fr)] gap-2">
+                <div className={`${field({ bg: "bg-[#111722]", px: "px-2.5" })} text-center`}>🇨🇱 {PHONE_CODE}</div>
                 <input aria-label="Teléfono" type="tel" inputMode="tel" autoComplete="tel-national" required value={f.phone} onChange={set("phone")} placeholder="Teléfono" className={field({ border: errFor("phone") })} />
               </div>
               <input aria-label="Correo" type="email" inputMode="email" autoComplete="email" required value={f.email} onChange={set("email")} placeholder="Correo" className={field({ border: errFor("email") })} />
